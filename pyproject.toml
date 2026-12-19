@@ -1,0 +1,141 @@
+[build-system]
+requires = ["setuptools>=75", "wheel", "setuptools_scm[toml]>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eth-keyfile"
+dynamic = ["version"]
+description = "A library for handling the encrypted keyfiles used to store ethereum private keys"
+readme = "README.md"
+requires-python = ">=3.10,<4"
+license = "MIT"
+authors = [
+    {name = "The Ethereum Foundation", email = "snakecharmers@ethereum.org"},
+    {name = "ApeWorX Collective", email = "admin@apeworx.io"},
+]
+maintainers = [
+    {name = "ApeWorX Collective", email = "admin@apeworx.io"},
+]
+keywords = ["ethereum"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "eth-keys>=0.8.0",
+    "eth-utils>=2",
+    "py_ecc>=5.2.0",
+    "pycryptodome>=3.6.6,<4",
+]
+
+[project.urls]
+Homepage = "https://github.com/ApeWorX/eth-keyfile"
+Repository = "https://github.com/ApeWorX/eth-keyfile.git"
+Issues = "https://github.com/ApeWorX/eth-keyfile/issues"
+Changelog = "https://github.com/ApeWorX/eth-keyfile/blob/main/CHANGELOG.rst"
+
+[dependency-groups]
+test = [
+    "pytest>=7.0.0",
+    "pytest-xdist>=2.4.0",
+]
+lint = [
+    "ruff>=0.12.0",
+    "mypy==1.18.2",
+    "mdformat>=0.7.22",
+    "mdformat-gfm>=0.3.5",
+    "mdformat-frontmatter>=0.4.1",
+    "mdformat-pyproject>=0.0.2",
+]
+docs = []
+dev = [
+    {include-group = "test"},
+    {include-group = "lint"},
+    "ipython",
+    "prek",
+]
+
+[tool.setuptools.packages.find]
+exclude = ["scripts", "scripts.*", "tests", "tests.*"]
+
+[tool.setuptools.package-data]
+eth_keyfile = ["py.typed"]
+
+[tool.setuptools_scm]
+
+[tool.mypy]
+check_untyped_defs = true
+disallow_any_generics = true
+disallow_incomplete_defs = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+strict_equality = true
+strict_optional = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unused_configs = true
+warn_unused_ignores = true
+exclude = "fixtures|tests"
+
+[tool.pytest.ini_options]
+addopts = "-v --showlocals --durations 10"
+log_date_format = "%m-%d %H:%M:%S"
+log_format = "%(levelname)8s  %(asctime)s  %(filename)20s  %(message)s"
+xfail_strict = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+exclude = ["fixtures"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "B",
+    "I",
+    "UP",
+    "D2",
+    "D3",
+    "D4",
+]
+ignore = [
+    "D200",
+    "D203",
+    "D204",
+    "D205",
+    "D212",
+    "D400",
+    "D401",
+    "D412",
+    "D415",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+force-to-top = ["pytest"]
+known-first-party = ["eth_keyfile"]
+
+[tool.ruff.format]
+quote-style = "double"
+line-ending = "auto"
+indent-style = "space"
+docstring-code-format = true

@@ -1,0 +1,16 @@
+name: PR Title
+
+on:
+  pull_request:
+    types:
+    - opened
+    - edited
+    - synchronize
+    - reopened
+
+permissions:
+  contents: read
+
+jobs:
+  check-title:
+    uses: ApeWorX/.github/.github/workflows/prtitle.yaml@main
